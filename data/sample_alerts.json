@@ -10,6 +10,8 @@
   "rule_level": 3,
   "mitre_tactic": "none",
   "description": "Windows logon success.",
+  "mitre_technique": "T1078",
+  "rule_group": "authentication_success",
   "run_id": "benign"
  },
  {
@@ -23,6 +25,8 @@
   "rule_level": 3,
   "mitre_tactic": "none",
   "description": "Windows logon success.",
+  "mitre_technique": "T1078",
+  "rule_group": "authentication_success",
   "run_id": "benign"
  },
  {
@@ -36,6 +40,8 @@
   "rule_level": 3,
   "mitre_tactic": "none",
   "description": "Windows logon success.",
+  "mitre_technique": "T1078",
+  "rule_group": "authentication_success",
   "run_id": "benign"
  },
  {
@@ -49,6 +55,8 @@
   "rule_level": 3,
   "mitre_tactic": "none",
   "description": "PAM: Login session opened.",
+  "mitre_technique": "T1078",
+  "rule_group": "pam",
   "run_id": "benign"
  },
  {
@@ -62,6 +70,8 @@
   "rule_level": 5,
   "mitre_tactic": "none",
   "description": "Windows logon failure.",
+  "mitre_technique": "T1110",
+  "rule_group": "authentication_failed",
   "run_id": "benign"
  },
  {
@@ -75,6 +85,8 @@
   "rule_level": 3,
   "mitre_tactic": "none",
   "description": "Windows logon success.",
+  "mitre_technique": "T1078",
+  "rule_group": "authentication_success",
   "run_id": "benign"
  },
  {
@@ -88,6 +100,8 @@
   "rule_level": 6,
   "mitre_tactic": "reconnaissance",
   "description": "Suricata: Alert - ET SCAN Nmap SYN scan detected (target win10-01)",
+  "mitre_technique": "T1046",
+  "rule_group": "ids",
   "run_id": "run_01"
  },
  {
@@ -101,6 +115,8 @@
   "rule_level": 3,
   "mitre_tactic": "none",
   "description": "Windows logon success.",
+  "mitre_technique": "T1078",
+  "rule_group": "authentication_success",
   "run_id": "benign"
  },
  {
@@ -114,6 +130,8 @@
   "rule_level": 10,
   "mitre_tactic": "execution",
   "description": "Sysmon: Suspicious PowerShell process (encoded command)",
+  "mitre_technique": "T1059.001",
+  "rule_group": "sysmon",
   "run_id": "run_01"
  },
  {
@@ -127,6 +145,8 @@
   "rule_level": 10,
   "mitre_tactic": "persistence",
   "description": "Sysmon: Registry Run key created",
+  "mitre_technique": "T1547.001",
+  "rule_group": "sysmon",
   "run_id": "run_01"
  },
  {
@@ -140,6 +160,8 @@
   "rule_level": 7,
   "mitre_tactic": "none",
   "description": "New dpkg (Debian Package) installed.",
+  "mitre_technique": null,
+  "rule_group": "dpkg",
   "run_id": "benign"
  },
  {
@@ -153,6 +175,8 @@
   "rule_level": 10,
   "mitre_tactic": "execution",
   "description": "Sysmon: Suspicious PowerShell process (encoded command)",
+  "mitre_technique": "T1059.001",
+  "rule_group": "sysmon",
   "run_id": "benign"
  },
  {
@@ -166,6 +190,8 @@
   "rule_level": 7,
   "mitre_tactic": "none",
   "description": "Integrity checksum changed.",
+  "mitre_technique": "T1565.001",
+  "rule_group": "syscheck",
   "run_id": "benign"
  },
  {
@@ -179,6 +205,8 @@
   "rule_level": 3,
   "mitre_tactic": "none",
   "description": "Windows logon success.",
+  "mitre_technique": "T1078",
+  "rule_group": "authentication_success",
   "run_id": "benign"
  },
  {
@@ -192,6 +220,8 @@
   "rule_level": 6,
   "mitre_tactic": "reconnaissance",
   "description": "Suricata: Alert - ET SCAN Nmap SYN scan detected (target win10-01)",
+  "mitre_technique": "T1046",
+  "rule_group": "ids",
   "run_id": "benign"
  },
  {
@@ -205,6 +235,8 @@
   "rule_level": 6,
   "mitre_tactic": "reconnaissance",
   "description": "Suricata: Alert - ET SCAN Nmap SYN scan detected (target win10-02)",
+  "mitre_technique": "T1046",
+  "rule_group": "ids",
   "run_id": "benign"
  },
  {
@@ -218,6 +250,8 @@
   "rule_level": 6,
   "mitre_tactic": "reconnaissance",
   "description": "Suricata: Alert - ET SCAN Nmap SYN scan detected (target srv-file01)",
+  "mitre_technique": "T1046",
+  "rule_group": "ids",
   "run_id": "benign"
  },
  {
@@ -231,6 +265,8 @@
   "rule_level": 6,
   "mitre_tactic": "reconnaissance",
   "description": "Suricata: Alert - ET SCAN Nmap SYN scan detected (target srv-dc01)",
+  "mitre_technique": "T1046",
+  "rule_group": "ids",
   "run_id": "benign"
  },
  {
@@ -244,6 +280,8 @@
   "rule_level": 3,
   "mitre_tactic": "none",
   "description": "ossec: output of command - scheduled backup job completed.",
+  "mitre_technique": null,
+  "rule_group": "ossec",
   "run_id": "benign"
  },
  {
@@ -257,6 +295,8 @@
   "rule_level": 4,
   "mitre_tactic": "reconnaissance",
   "description": "Suricata: Alert - ET SCAN ICMP ping sweep detected (target win10-02)",
+  "mitre_technique": "T1018",
+  "rule_group": "ids",
   "run_id": "run_02"
  },
  {
@@ -270,6 +310,8 @@
   "rule_level": 6,
   "mitre_tactic": "reconnaissance",
   "description": "Suricata: Alert - ET SCAN Nmap SYN scan detected (target win10-02)",
+  "mitre_technique": "T1046",
+  "rule_group": "ids",
   "run_id": "run_02"
  },
  {
@@ -283,6 +325,8 @@
   "rule_level": 12,
   "mitre_tactic": "execution",
   "description": "Sysmon: Command shell spawned by Microsoft Office process",
+  "mitre_technique": "T1059.003",
+  "rule_group": "sysmon",
   "run_id": "run_02"
  },
  {
@@ -296,6 +340,8 @@
   "rule_level": 10,
   "mitre_tactic": "execution",
   "description": "Sysmon: Suspicious PowerShell process (encoded command)",
+  "mitre_technique": "T1059.001",
+  "rule_group": "sysmon",
   "run_id": "run_02"
  },
  {
@@ -309,6 +355,8 @@
   "rule_level": 3,
   "mitre_tactic": "none",
   "description": "Windows logon success.",
+  "mitre_technique": "T1078",
+  "rule_group": "authentication_success",
   "run_id": "benign"
  },
  {
@@ -322,6 +370,8 @@
   "rule_level": 9,
   "mitre_tactic": "persistence",
   "description": "Sysmon: Scheduled task created",
+  "mitre_technique": "T1053.005",
+  "rule_group": "sysmon",
   "run_id": "run_02"
  },
  {
@@ -335,6 +385,8 @@
   "rule_level": 6,
   "mitre_tactic": "reconnaissance",
   "description": "Suricata: Alert - ET SCAN Nmap SYN scan detected (target srv-dc01)",
+  "mitre_technique": "T1046",
+  "rule_group": "ids",
   "run_id": "run_02"
  },
  {
@@ -348,6 +400,8 @@
   "rule_level": 10,
   "mitre_tactic": "execution",
   "description": "Sysmon: Suspicious PowerShell process (encoded command)",
+  "mitre_technique": "T1059.001",
+  "rule_group": "sysmon",
   "run_id": "run_02"
  },
  {
@@ -361,6 +415,8 @@
   "rule_level": 13,
   "mitre_tactic": "credential_access",
   "description": "Sysmon: Process accessed LSASS memory",
+  "mitre_technique": "T1003.001",
+  "rule_group": "sysmon",
   "run_id": "run_02"
  },
  {
@@ -374,6 +430,8 @@
   "rule_level": 13,
   "mitre_tactic": "credential_access",
   "description": "Sysmon: SAM registry hive dump attempt",
+  "mitre_technique": "T1003.002",
+  "rule_group": "sysmon",
   "run_id": "run_02"
  },
  {
@@ -387,6 +445,8 @@
   "rule_level": 10,
   "mitre_tactic": "execution",
   "description": "Sysmon: Suspicious PowerShell process (encoded command)",
+  "mitre_technique": "T1059.001",
+  "rule_group": "sysmon",
   "run_id": "benign"
  },
  {
@@ -400,6 +460,8 @@
   "rule_level": 10,
   "mitre_tactic": "persistence",
   "description": "Sysmon: Registry Run key created",
+  "mitre_technique": "T1547.001",
+  "rule_group": "sysmon",
   "run_id": "benign"
  },
  {
@@ -413,6 +475,8 @@
   "rule_level": 3,
   "mitre_tactic": "none",
   "description": "PAM: Login session closed.",
+  "mitre_technique": null,
+  "rule_group": "pam",
   "run_id": "benign"
  },
  {
@@ -426,6 +490,8 @@
   "rule_level": 3,
   "mitre_tactic": "none",
   "description": "sshd: authentication success.",
+  "mitre_technique": "T1078",
+  "rule_group": "authentication_success",
   "run_id": "benign"
  },
  {
@@ -439,6 +505,8 @@
   "rule_level": 3,
   "mitre_tactic": "none",
   "description": "ossec: output of command - scheduled backup job completed.",
+  "mitre_technique": null,
+  "rule_group": "ossec",
   "run_id": "benign"
  },
  {
@@ -452,6 +520,8 @@
   "rule_level": 3,
   "mitre_tactic": "none",
   "description": "Windows logon success.",
+  "mitre_technique": "T1078",
+  "rule_group": "authentication_success",
   "run_id": "benign"
  },
  {
@@ -465,6 +535,8 @@
   "rule_level": 4,
   "mitre_tactic": "reconnaissance",
   "description": "Suricata: Alert - ET SCAN ICMP ping sweep detected (target srv-file01)",
+  "mitre_technique": "T1018",
+  "rule_group": "ids",
   "run_id": "run_03"
  },
  {
@@ -478,6 +550,8 @@
   "rule_level": 3,
   "mitre_tactic": "none",
   "description": "Windows logon success.",
+  "mitre_technique": "T1078",
+  "rule_group": "authentication_success",
   "run_id": "benign"
  },
  {
@@ -491,6 +565,8 @@
   "rule_level": 6,
   "mitre_tactic": "reconnaissance",
   "description": "Suricata: Alert - ET SCAN Nmap SYN scan detected (target srv-file01)",
+  "mitre_technique": "T1046",
+  "rule_group": "ids",
   "run_id": "run_03"
  },
  {
@@ -504,6 +580,8 @@
   "rule_level": 10,
   "mitre_tactic": "execution",
   "description": "Sysmon: Suspicious PowerShell process (encoded command)",
+  "mitre_technique": "T1059.001",
+  "rule_group": "sysmon",
   "run_id": "run_03"
  },
  {
@@ -517,6 +595,8 @@
   "rule_level": 12,
   "mitre_tactic": "execution",
   "description": "Sysmon: Command shell spawned by Microsoft Office process",
+  "mitre_technique": "T1059.003",
+  "rule_group": "sysmon",
   "run_id": "run_03"
  },
  {
@@ -530,6 +610,8 @@
   "rule_level": 3,
   "mitre_tactic": "none",
   "description": "Windows logon success.",
+  "mitre_technique": "T1078",
+  "rule_group": "authentication_success",
   "run_id": "benign"
  },
  {
@@ -543,6 +625,8 @@
   "rule_level": 10,
   "mitre_tactic": "persistence",
   "description": "Sysmon: Registry Run key created",
+  "mitre_technique": "T1547.001",
+  "rule_group": "sysmon",
   "run_id": "run_03"
  },
  {
@@ -556,6 +640,8 @@
   "rule_level": 9,
   "mitre_tactic": "persistence",
   "description": "Sysmon: Scheduled task created",
+  "mitre_technique": "T1053.005",
+  "rule_group": "sysmon",
   "run_id": "run_03"
  },
  {
@@ -569,6 +655,8 @@
   "rule_level": 13,
   "mitre_tactic": "credential_access",
   "description": "Sysmon: Process accessed LSASS memory",
+  "mitre_technique": "T1003.001",
+  "rule_group": "sysmon",
   "run_id": "run_03"
  },
  {
@@ -582,6 +670,8 @@
   "rule_level": 13,
   "mitre_tactic": "credential_access",
   "description": "Sysmon: SAM registry hive dump attempt",
+  "mitre_technique": "T1003.002",
+  "rule_group": "sysmon",
   "run_id": "run_03"
  },
  {
@@ -595,6 +685,8 @@
   "rule_level": 10,
   "mitre_tactic": "credential_access",
   "description": "Multiple Windows logon failures.",
+  "mitre_technique": "T1110",
+  "rule_group": "authentication_failures",
   "run_id": "benign"
  },
  {
@@ -608,6 +700,8 @@
   "rule_level": 7,
   "mitre_tactic": "none",
   "description": "New dpkg (Debian Package) installed.",
+  "mitre_technique": null,
+  "rule_group": "dpkg",
   "run_id": "benign"
  },
  {
@@ -621,6 +715,8 @@
   "rule_level": 7,
   "mitre_tactic": "none",
   "description": "Integrity checksum changed.",
+  "mitre_technique": "T1565.001",
+  "rule_group": "syscheck",
   "run_id": "benign"
  },
  {
@@ -634,6 +730,8 @@
   "rule_level": 3,
   "mitre_tactic": "none",
   "description": "Windows logon success.",
+  "mitre_technique": "T1078",
+  "rule_group": "authentication_success",
   "run_id": "benign"
  }
 ]
