@@ -33,17 +33,23 @@ What it builds
 (the evasion experiment; use 20). Attack content stays the same for a given seed;
 only timing changes.
 
-Run it (from the repo root, same style as the linker):
-    python generate.py --seed 42
-    python generate.py --seed 42 --pause-min 20 --out data/generated2/alerts2_pause20.json
+Run it from the repo root (no PYTHONPATH or pip install -e needed):
+    python src/storyline/ingest/generate.py --seed 42
+    python src/storyline/ingest/generate.py --seed 42 --pause-min 20 --out data/generated2/alerts2_pause20.json
+or as a module (needs PYTHONPATH=src or pip install -e .):
+    python -m storyline.ingest.generate --seed 42
+
+Use it from other code:
+    from storyline.ingest.generate import generate, validate
 
 Optional smoke test of the real pipeline code on the output (no training):
-    python generate.py --seed 42 --compat-check
+    python src/storyline/ingest/generate.py --seed 42 --compat-check
 """
 import argparse
 import json
 import random
 import re
+import sys
 from collections import Counter
 from datetime import datetime, timedelta
 from pathlib import Path
@@ -541,12 +547,23 @@ def validate(alerts, n_runs):
 
 
 def compat_check(alerts, window_min=30):
-    """Run the team's own split + pair code on the data (no training). Needs pairs.py and linker.py next to this file."""
+    """Run the team's own split + pair code on the data (no training).
+
+    Uses storyline.features.pairs and storyline.models.linker from this repo.
+    """
+    if not __package__:
+        # Run as a plain script (python src/storyline/ingest/generate.py): put src/ on the path
+        # so the storyline package can be imported without pip install -e .
+        src = str(Path(__file__).resolve().parents[2])
+        if src not in sys.path:
+            sys.path.insert(0, src)
     try:
-        from linker import split_alerts
-        from pairs import build_pair_dataset, to_matrix
-    except ImportError as e:
-        print(f"compat check skipped (cannot import pairs / linker or their dependencies): {e}")
+        from storyline.features.pairs import build_pair_dataset, to_matrix
+        from storyline.models.linker import split_alerts
+    except ModuleNotFoundError as e:
+        if e.name not in ("numpy", "sklearn"):
+            raise  # a real import bug in the storyline package: fail loudly, never hide it
+        print(f"compat check skipped ({e.name} is not installed; pip install -r requirements.txt): {e}")
         return
     splits = split_alerts(alerts)
     print(f"\n{'split':<7}{'alerts':>8}{'pairs':>10}{'positive':>10}{'pos %':>8}")

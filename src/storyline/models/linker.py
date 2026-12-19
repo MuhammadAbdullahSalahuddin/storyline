@@ -47,7 +47,9 @@ from sklearn.preprocessing import StandardScaler
 if not __package__:
     # Run as a plain script (python src/storyline/models/linker.py): put src/ on the path
     # so the storyline package can be imported without pip install -e .
-    sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+    _SRC = str(Path(__file__).resolve().parents[2])
+    if _SRC not in sys.path:
+        sys.path.insert(0, _SRC)
 
 from storyline.features.pairs import (  # noqa: E402
     FEATURE_NAMES,
