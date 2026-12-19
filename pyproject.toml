@@ -16,3 +16,6 @@ src = ["src"]
 
 [tool.bandit]
 skips = ["B311"]
+
+[tool.ruff.lint]
+ignore = ["E702", "E731"]
