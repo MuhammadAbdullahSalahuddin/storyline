@@ -35,15 +35,38 @@ def compare(alerts, ml=None, window_min=30):
     return results
 
 
+def compare_by_split(alerts, ml_by_split=None, window_min=30):
+    """Compare on each split from the linker's split_alerts (split by attack run).
+
+    Returns {split_name: (split_alerts, results)}. ml_by_split optionally maps
+    split name to an evaluate() dict for the ML column.
+    """
+    from storyline.models.linker import split_alerts
+
+    out = {}
+    for name, al in split_alerts(alerts).items():
+        ml = (ml_by_split or {}).get(name)
+        out[name] = (al, compare(al, ml=ml, window_min=window_min))
+    return out
+
+
 def main(argv=None):
     p = argparse.ArgumentParser(description="Print the baseline comparison table")
     p.add_argument("--data", default="data/sample_alerts.json")
     p.add_argument("--window-min", type=float, default=30)
+    p.add_argument("--by-split", action="store_true", help="one table per run-based split")
     args = p.parse_args(argv)
     with open(args.data, encoding="utf-8-sig") as f:
         alerts = json.load(f)
     print(f"Alerts: {len(alerts)}  (data: {args.data})")
-    print(comparison_table(compare(alerts, window_min=args.window_min)))
+    if not args.by_split:
+        print(comparison_table(compare(alerts, window_min=args.window_min)))
+        return
+    for name, (al, res) in compare_by_split(alerts, window_min=args.window_min).items():
+        n_attack = sum(1 for a in al if a["run_id"] != "benign")
+        label = "held-out" if name == "test" else name
+        print(f"\n[{label}] alerts: {len(al)}  attack: {n_attack}")
+        print(comparison_table(res))
 
 
 if __name__ == "__main__":

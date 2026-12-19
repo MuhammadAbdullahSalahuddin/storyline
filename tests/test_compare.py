@@ -59,3 +59,15 @@ def test_main_prints_table(tmp_path, capsys):
     main(["--data", str(path)])
     out = capsys.readouterr().out
     assert "Baseline A" in out and "Baseline B" in out
+
+
+def test_main_by_split(tmp_path, capsys, monkeypatch):
+    monkeypatch.setattr(
+        "storyline.models.linker.split_alerts",
+        lambda alerts: {"train": alerts, "test": alerts[:1]},
+    )
+    path = tmp_path / "alerts.json"
+    path.write_text(json.dumps(ALERTS), encoding="utf-8")
+    main(["--data", str(path), "--by-split"])
+    out = capsys.readouterr().out
+    assert "[train]" in out and "[held-out]" in out
