@@ -1,0 +1,10 @@
+numpy==1.26.4
+pandas==2.2.2
+scikit-learn==1.5.1
+xgboost==2.1.1
+mlflow==2.15.1
+fastapi==0.112.0
+uvicorn==0.30.5
+pytest==8.3.2
+ruff==0.5.7
+bandit[toml]==1.7.9

@@ -1,0 +1,11 @@
+.env
+*.pem
+*.tfstate*
+.terraform/
+mlruns/
+data/generated/
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+.ruff_cache/
