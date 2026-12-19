@@ -1,0 +1,18 @@
+# StoryLine requirements. numpy follows Kamran's version (>=2.0).
+# Where a package appears in both lists, Kamran's range is used.
+
+# data + linker (Kamran)
+numpy>=2.0
+scikit-learn>=1.5          # also installs joblib
+xgboost>=2.0
+pytest>=8.0
+
+# kept from the team's file (no clash with numpy 2)
+pandas>=2.2.2
+fastapi==0.112.0
+uvicorn==0.30.5
+ruff==0.5.7
+bandit[toml]==1.7.9
+
+# changed from the team's file: mlflow==2.15.1 requires numpy<2, so it cannot stay pinned
+mlflow>=2.15.1
