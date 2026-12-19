@@ -62,7 +62,7 @@ Every part of the project depends on these two things. If they change, the other
 
 ### 4.1 Alert schema
 
-Every alert is a dict with exactly these fields:
+Every alert is a dict with exactly these 13 fields, in this order:
 
 | Field | Meaning |
 |---|---|
@@ -76,9 +76,13 @@ Every alert is a dict with exactly these fields:
 | `rule_level` | severity 0-15 |
 | `mitre_tactic` | `reconnaissance`, `execution`, `persistence`, `credential_access`, or `none` for benign |
 | `description` | free text |
+| `mitre_technique` | ATT&CK technique id from Wazuh `rule.mitre.id`, like `T1059.001`, or null if the rule has none |
+| `rule_group` | one entry of Wazuh `rule.groups` (for example `sysmon`, `ids`, `authentication_failed`), or null |
 | `run_id` | attack run ID like `run_07`, or `benign`. **This is the label. It must NEVER be used as a model feature.** |
 
 `dest_host` exists because a network scan alert has no host of its own, only a target. The linker needs the feature "A's target equals B's host".
+
+`mitre_technique` and `rule_group` belong to the rule, not to the event: one `rule_id` always has the same technique and group. They are placed before `run_id` so the label stays the last field.
 
 ### 4.2 Function signatures
 
