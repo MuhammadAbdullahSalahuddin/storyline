@@ -22,8 +22,12 @@ Correctness rules this file follows (README Section 5):
   * Metrics are precision, recall, F1 and PR-curve data. Never accuracy.
   * Seeds are fixed (seed=42), so the same input gives the same numbers.
 
-Run it:
-    python linker.py --data data/generated2/alerts2.json
+Use it from other code (repo root, after pip install -r requirements.txt):
+    from storyline.models.linker import train_linker, link_probability
+
+Run it from the repo root (any of these):
+    python src/storyline/models/linker.py --data data/generated2/alerts2.json
+    python -m storyline.models.linker --data data/generated2/alerts2.json   (needs PYTHONPATH=src or pip install -e .)
 """
 import argparse
 import csv
@@ -35,11 +39,22 @@ from datetime import datetime
 from pathlib import Path
 
 import numpy as np
-from pairs import FEATURE_NAMES, build_pair_dataset, pair_features, to_matrix
 from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import average_precision_score, precision_recall_curve
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import StandardScaler
+
+if not __package__:
+    # Run as a plain script (python src/storyline/models/linker.py): put src/ on the path
+    # so the storyline package can be imported without pip install -e .
+    sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+
+from storyline.features.pairs import (  # noqa: E402
+    FEATURE_NAMES,
+    build_pair_dataset,
+    pair_features,
+    to_matrix,
+)
 
 SEED = 42
 WINDOW_MIN = 30
@@ -356,8 +371,8 @@ def main(argv=None):
     p.add_argument("--seed", type=int, default=SEED)
     a = p.parse_args(argv)
     if not Path(a.data).exists():
-        sys.exit(f"{a.data} not found. Generate it first (python generate.py --seed 42), "
-                 "or pass --data sample_alerts2.json --train-runs 1 --val-runs 2 --test-runs 3 for a smoke run.")
+        sys.exit(f"{a.data} not found. Generate it first (python src/storyline/ingest/generate.py --seed 42), "
+                 "or pass --data data/sample_alerts.json --train-runs 1 --val-runs 2 --test-runs 3 for a smoke run.")
     alerts = json.load(open(a.data))
     run(alerts, parse_runs(a.train_runs), parse_runs(a.val_runs), parse_runs(a.test_runs),
         a.window, a.out_dir, a.seed)
