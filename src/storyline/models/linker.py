@@ -35,12 +35,11 @@ from datetime import datetime
 from pathlib import Path
 
 import numpy as np
+from pairs import FEATURE_NAMES, build_pair_dataset, pair_features, to_matrix
 from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import average_precision_score, precision_recall_curve
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import StandardScaler
-
-from pairs import FEATURE_NAMES, build_pair_dataset, pair_features, to_matrix
 
 SEED = 42
 WINDOW_MIN = 30
@@ -215,7 +214,7 @@ def pair_metrics(y, p, threshold):
     rec = tp / (tp + fn) if tp + fn else 0.0
     f1 = 2 * prec * rec / (prec + rec) if prec + rec else 0.0
     ap = float(average_precision_score(y, p)) if y.sum() > 0 else float("nan")
-    return {"pairs": int(len(y)), "positives": int(y.sum()), "threshold": round(float(threshold), 4),
+    return {"pairs": len(y), "positives": int(y.sum()), "threshold": round(float(threshold), 4),
             "precision": round(prec, 4), "recall": round(rec, 4), "f1": round(f1, 4),
             "avg_precision": round(ap, 4), "tp": tp, "fp": fp, "fn": fn, "tn": tn}
 

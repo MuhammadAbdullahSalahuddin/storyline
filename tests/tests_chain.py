@@ -1,6 +1,7 @@
 import json
 from pathlib import Path
-from storyline.models.chains import build_chains, _ts
+
+from storyline.models.chains import _ts, build_chains
 
 ALERTS = json.loads((Path(__file__).parents[1] / "data/sample_alerts.json").read_text())
 BY_ID = {a["alert_id"]: a for a in ALERTS}
