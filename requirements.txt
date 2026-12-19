@@ -7,4 +7,4 @@ fastapi==0.112.0
 uvicorn==0.30.5
 pytest==8.3.2
 ruff==0.5.7
-bandit==1.7.9
+bandit[toml]==1.7.9

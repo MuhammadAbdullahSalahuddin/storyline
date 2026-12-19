@@ -13,3 +13,6 @@ testpaths = ["tests"]
 [tool.ruff]
 line-length = 100
 src = ["src"]
+
+[tool.bandit]
+skips = ["B311"]

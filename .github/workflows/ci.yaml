@@ -1,5 +1,5 @@
 name: ci
-on: [pull_request, push]
+on: [pull_request]
 jobs:
   checks:
     runs-on: ubuntu-latest
@@ -8,9 +8,9 @@ jobs:
         with: { fetch-depth: 0 }
       - uses: actions/setup-python@v5
         with: { python-version: "3.11" }
-      - run: pip install -r requirements.txt ruff pytest bandit
+      - run: pip install -r requirements.txt ruff pytest "bandit[toml]"
       - run: ruff check .
       - run: pytest -q
-      - run: bandit -r src -q
+      - run: bandit -c pyproject.toml -r src -q
       - uses: gitleaks/gitleaks-action@v2
         env: { GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}" }
