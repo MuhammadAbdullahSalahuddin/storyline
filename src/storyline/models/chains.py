@@ -2,7 +2,7 @@ from datetime import datetime
 
 
 def _ts(a: dict) -> datetime:
-    return datetime.fromisoformat(a["timestamp"].replace("Z", "+00:00"))
+    return datetime.fromisoformat(a["timestamp"])
 
 
 def build_chains(alerts, model, threshold=0.5, max_size=50,

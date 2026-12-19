@@ -543,8 +543,8 @@ def validate(alerts, n_runs):
 def compat_check(alerts, window_min=30):
     """Run the team's own split + pair code on the data (no training). Needs pairs.py and linker.py next to this file."""
     try:
-        from pairs import build_pair_dataset, to_matrix
         from linker import split_alerts
+        from pairs import build_pair_dataset, to_matrix
     except ImportError as e:
         print(f"compat check skipped (cannot import pairs / linker or their dependencies): {e}")
         return
