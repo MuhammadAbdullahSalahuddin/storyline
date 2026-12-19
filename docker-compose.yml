@@ -1,0 +1,30 @@
+services:
+  mlflow:
+    image: storyline-train
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.train
+    command: >
+      mlflow server --host 0.0.0.0 --port 5000
+      --backend-store-uri sqlite:////mlflow/mlflow.db
+      --default-artifact-root /mlflow/artifacts
+    ports:
+      - "5000:5000"
+    volumes:
+      - mlflow-data:/mlflow
+
+  train:
+    image: storyline-train
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.train
+    environment:
+      MLFLOW_TRACKING_URI: http://mlflow:5000
+    depends_on:
+      - mlflow
+    command: >
+      sh -c "python -m storyline.ingest.generate --seed 42 --out data/generated/alerts.json
+      && python -m storyline.eval.compare --data data/generated/alerts.json --by-split"
+
+volumes:
+  mlflow-data:
