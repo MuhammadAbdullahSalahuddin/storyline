@@ -10,3 +10,6 @@ __pycache__/
 .pytest_cache/
 .ruff_cache/
 .virtual_env
+data/generated2/
+results*/
+src/storyline.egg-info/*
