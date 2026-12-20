@@ -10,6 +10,8 @@ import json
 import sys
 from pathlib import Path
 
+import joblib
+
 if not __package__:
     sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
@@ -76,6 +78,9 @@ def main(argv=None):
         pb = score_chains(scorer, cb, bv)
         thrs[kind] = max((x / 20 for x in range(1, 20)),
                          key=lambda t: evaluate(cb, bv, flagged=list(pb >= t))["f1"])
+        Path(a.out_dir).mkdir(parents=True, exist_ok=True)
+        joblib.dump({"scorer": scorer, "score_thr": thrs[kind]}, Path(a.out_dir) / f"scorer_{kind}.joblib")       
+
         for s, al in splits.items():
             ch = chains_of(al)
             flags = list(score_chains(scorer, ch, al) >= thrs[kind])
