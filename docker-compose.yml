@@ -8,6 +8,18 @@ services:
       mlflow server --host 0.0.0.0 --port 5000
       --backend-store-uri sqlite:////mlflow/mlflow.db
       --default-artifact-root /mlflow/artifacts
+    api:
+     image: storyline-api
+     build:
+      context: .
+      dockerfile: docker/Dockerfile.api
+     environment:
+      MODEL_DIR: /models
+    volumes:
+      - ./results2:/models:ro
+    ports:
+      - "8000:8000"    
+
     ports:
       - "5000:5000"
     volumes:
