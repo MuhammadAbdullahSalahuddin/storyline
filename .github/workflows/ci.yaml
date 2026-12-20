@@ -14,3 +14,21 @@ jobs:
       - run: bandit -c pyproject.toml -r src -q
       - uses: gitleaks/gitleaks-action@v2
         env: { GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}" }
+  trivy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -f docker/Dockerfile.train -t storyline-train .
+      - run: docker build -f docker/Dockerfile.api -t storyline-api .
+      - uses: aquasecurity/trivy-action@0.28.0
+        with:
+          image-ref: storyline-train
+          severity: CRITICAL,HIGH
+          ignore-unfixed: true
+          exit-code: "0"
+      - uses: aquasecurity/trivy-action@0.28.0
+        with:
+          image-ref: storyline-api
+          severity: CRITICAL,HIGH
+          ignore-unfixed: true
+          exit-code: "0"       
