@@ -7,23 +7,15 @@ services:
     command: >
       mlflow server --host 0.0.0.0 --port 5000
       --backend-store-uri sqlite:////mlflow/mlflow.db
-      --default-artifact-root /mlflow/artifacts
-    api:
-     image: storyline-api
-     build:
-      context: .
-      dockerfile: docker/Dockerfile.api
-     environment:
-      MODEL_DIR: /models
-    volumes:
-      - ./results2:/models:ro
-    ports:
-      - "8000:8000"    
-
+      --artifacts-destination /mlflow/artifacts --serve-artifacts
     ports:
       - "5000:5000"
     volumes:
       - mlflow-data:/mlflow
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:5000/health')"]
+      interval: 5s
+      retries: 20
 
   train:
     image: storyline-train
@@ -33,10 +25,25 @@ services:
     environment:
       MLFLOW_TRACKING_URI: http://mlflow:5000
     depends_on:
-      - mlflow
+      mlflow:
+        condition: service_healthy
+    volumes:
+      - ./results2:/app/results2
     command: >
       sh -c "python -m storyline.ingest.generate --seed 42 --out data/generated/alerts.json
-      && python -m storyline.eval.compare --data data/generated/alerts.json --by-split"
+      && python -m storyline.eval.run_all --data data/generated/alerts.json"
+
+  api:
+    image: storyline-api
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.api
+    environment:
+      MODEL_DIR: /models
+    volumes:
+      - ./results2:/models:ro
+    ports:
+      - "8000:8000"
 
 volumes:
   mlflow-data:
