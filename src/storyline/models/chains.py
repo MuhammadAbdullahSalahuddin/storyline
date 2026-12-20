@@ -20,15 +20,20 @@ def build_chains(alerts, model, threshold=0.5, max_size=50,
             x = parent[x]
         return x
 
-    edges = []
-    for i, a in enumerate(al):
-        ta = _ts(a)
-        for b in al[i + 1:]:
-            if (_ts(b) - ta).total_seconds() / 60 > window_min:
+    ts = [_ts(a) for a in al]
+    pairs = []
+    for i in range(len(al)):
+        for j in range(i + 1, len(al)):
+            if (ts[j] - ts[i]).total_seconds() / 60 > window_min:
                 break
-            p = link_fn(model, a, b)
-            if p >= threshold:
-                edges.append((p, a["alert_id"], b["alert_id"]))
+            pairs.append((al[i], al[j]))
+    if link_fn is None:
+        from storyline.models.linker import link_probabilities
+        probs = link_probabilities(model, pairs)
+    else:
+        probs = [link_fn(model, a, b) for a, b in pairs]
+    edges = [(float(p), a["alert_id"], b["alert_id"])
+             for (a, b), p in zip(pairs, probs) if p >= threshold]
 
     edges.sort(reverse=True)  # strongest links first, so the size cap drops weak ones
     accepted = []

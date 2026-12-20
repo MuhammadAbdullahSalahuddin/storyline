@@ -43,7 +43,19 @@ def chain_features(chain, by_id):
 
 
 def _matrix(chains, by_id):
-    return np.array([[chain_features(c, by_id)[f] for f in FEATURES] for c in chains], dtype=float)
+    rows = []
+    for c in chains:
+        f = chain_features(c, by_id)
+        rows.append([f[k] for k in FEATURES])
+    return np.array(rows, dtype=float)
+
+
+def score_chains(model, chains, alerts):
+    """Batch P(malicious) for many chains."""
+    if not chains:
+        return np.zeros(0)
+    by_id = {a["alert_id"]: a for a in alerts}
+    return _proba(model, _matrix(chains, by_id))
 
 
 def train_scorer(chains, alerts, kind="rf"):
